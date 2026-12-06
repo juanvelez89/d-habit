@@ -80,6 +80,7 @@
   <data name="archived_empty" xml:space="preserve"><value>No hay hábitos archivados.</value></data>
   <data name="about" xml:space="preserve"><value>Acerca de</value></data>
   <data name="version" xml:space="preserve"><value>Versión {0}</value></data>
+  <data name="privacy_policy" xml:space="preserve"><value>Política de privacidad</value></data>
   <data name="licenses" xml:space="preserve"><value>Licencias de fuentes</value></data>
   <data name="rate" xml:space="preserve"><value>Calificar la app</value></data>
   <data name="tagline" xml:space="preserve"><value>Un día a la vez. Tus hábitos nunca salen de este dispositivo.</value></data>
@@ -124,4 +125,5 @@
   <data name="remove" xml:space="preserve"><value>Quitar</value></data>
   <data name="missed_hint" xml:space="preserve"><value>Un día sin marcar es solo información. Retómalo hoy.</value></data>
 </root>
+
 

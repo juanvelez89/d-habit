@@ -13,10 +13,12 @@
             <Label Text="D-Habit" Style="{StaticResource DisplayXl}" FontSize="36" />
             <Label x:Name="VersionLabel" Style="{StaticResource Caption}" />
             <Label Text="{l:T tagline}" />
+            <Button Text="{l:T privacy_policy}" Clicked="OnPrivacyClicked" HorizontalOptions="Start" />
             <BoxView Style="{StaticResource Divider}" />
             <Label Text="{l:T licenses}" Style="{StaticResource Caption}" />
             <Label x:Name="LicenseLabel" Style="{StaticResource BodySm}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
+
 

@@ -80,6 +80,7 @@
   <data name="archived_empty" xml:space="preserve"><value>No archived habits.</value></data>
   <data name="about" xml:space="preserve"><value>About</value></data>
   <data name="version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="privacy_policy" xml:space="preserve"><value>Privacy policy</value></data>
   <data name="licenses" xml:space="preserve"><value>Font licenses</value></data>
   <data name="rate" xml:space="preserve"><value>Rate the app</value></data>
   <data name="tagline" xml:space="preserve"><value>One day at a time. Your habits never leave this device.</value></data>
@@ -124,4 +125,5 @@
   <data name="remove" xml:space="preserve"><value>Remove</value></data>
   <data name="missed_hint" xml:space="preserve"><value>Missed days are just information. Pick it up today.</value></data>
 </root>
+
 

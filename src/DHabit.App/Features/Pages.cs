@@ -120,6 +120,14 @@ public partial class AboutPage : ContentPage
         _ = LoadLicensesAsync();
     }
 
+    async void OnPrivacyClicked(object? sender, EventArgs e)
+    {
+        const string baseUrl = "https://juanvelez89.github.io/d-habit/privacy/";
+        var url = Loc.Language == "es" ? baseUrl : baseUrl + "en.html";
+        try { await Launcher.Default.OpenAsync(new Uri(url)); }
+        catch (Exception) { await Services.Dialogs.InfoAsync(url); }
+    }
+
     async Task LoadLicensesAsync()
     {
         try
@@ -146,5 +154,6 @@ public partial class OnboardingPage : ContentPage
         BindingContext = vm;
     }
 }
+
 
 
