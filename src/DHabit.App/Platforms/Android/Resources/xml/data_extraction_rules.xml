@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+	<cloud-backup>
+		<include domain="file" path="dhabit.db3" />
+		<exclude domain="file" path="dhabit.db3-wal" />
+		<exclude domain="file" path="dhabit.db3-shm" />
+		<exclude domain="file" path="backups" />
+	</cloud-backup>
+	<device-transfer>
+		<include domain="file" path="dhabit.db3" />
+		<exclude domain="file" path="dhabit.db3-wal" />
+		<exclude domain="file" path="dhabit.db3-shm" />
+	</device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DHabit.App.Features.HabitDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:l="clr-namespace:DHabit.App"
+    xmlns:c="clr-namespace:DHabit.App.Controls"
+    xmlns:vm="clr-namespace:DHabit.App.ViewModels"
+    x:DataType="vm:HabitDetailViewModel"
+    Title="{Binding Name}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="20">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="{Binding Name}" Style="{StaticResource Display}" FontSize="30" />
+                <Label Text="{Binding Description}" Style="{StaticResource BodySm}" IsVisible="{Binding HasDescription}" />
+                <Label Text="{Binding ScheduleText}" Style="{StaticResource Caption}" />
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout Spacing="12" VerticalOptions="End"
+                                   SemanticProperties.Description="{Binding BestText}">
+                <Label Text="{Binding StreakNumber}" Style="{StaticResource NumeralLg}"
+                       TextColor="{AppThemeBinding Light={StaticResource EmberInkLight}, Dark={StaticResource EmberInkDark}}" FontSize="56" />
+                <Label Text="{Binding BestText}" Style="{StaticResource BodySm}" VerticalOptions="End" Margin="0,0,0,10" />
+            </HorizontalStackLayout>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{l:T this_week}" Style="{StaticResource Caption}" />
+                    <c:DayGrid Cells="{Binding WeekCells}" Headers="{Binding Headers}" Command="{Binding TapDayCommand}" />
+                    <Button Text="{Binding RestLabel}" Style="{StaticResource GhostButton}" Command="{Binding RestTodayCommand}"
+                            IsVisible="{Binding CanRestToday}" HorizontalOptions="Start" Padding="0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Border Grid.Column="0" Style="{StaticResource Card}" Padding="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding Percent30}" Style="{StaticResource NumeralLg}" FontSize="24" />
+                        <Label Text="{l:T detail_30}" Style="{StaticResource BodySm}" FontSize="12" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}" Padding="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding PercentAll}" Style="{StaticResource NumeralLg}" FontSize="24" />
+                        <Label Text="{l:T detail_all}" Style="{StaticResource BodySm}" FontSize="12" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding TotalDone}" Style="{StaticResource NumeralLg}" FontSize="24" />
+                        <Label Text="{l:T detail_total}" Style="{StaticResource BodySm}" FontSize="12" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Button Grid.Column="0" Text="‹" Style="{StaticResource GhostButton}" Command="{Binding PrevMonthCommand}" IsEnabled="{Binding CanGoPrev}"
+                                WidthRequest="48" Padding="0" SemanticProperties.Description="{l:T month}" />
+                        <Label Grid.Column="1" Text="{Binding MonthTitle}" Style="{StaticResource BodyStrong}" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                        <Button Grid.Column="2" Text="›" Style="{StaticResource GhostButton}" Command="{Binding NextMonthCommand}" IsEnabled="{Binding CanGoNext}"
+                                WidthRequest="48" Padding="0" SemanticProperties.Description="{l:T month}" />
+                    </Grid>
+                    <c:DayGrid Cells="{Binding MonthCells}" Headers="{Binding Headers}" ShowNumbers="True" Command="{Binding TapDayCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="8">
+                <Button Text="{l:T edit}" Command="{Binding EditHabitCommand}" />
+                <Button Text="{l:T archive}" Command="{Binding ArchiveHabitCommand}" />
+                <Button Text="{l:T delete}" Style="{StaticResource DangerButton}" Command="{Binding DeleteHabitCommand}" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

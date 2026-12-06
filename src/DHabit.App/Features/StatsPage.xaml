@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DHabit.App.Features.StatsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:l="clr-namespace:DHabit.App"
+    xmlns:c="clr-namespace:DHabit.App.Controls"
+    xmlns:vm="clr-namespace:DHabit.App.ViewModels"
+    x:DataType="vm:StatsViewModel"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16">
+            <Label Text="{l:T tab_stats}" Style="{StaticResource Display}" Margin="0,12,0,0" />
+
+            <Label Text="{l:T no_data}" Style="{StaticResource BodySm}" IsVisible="{Binding HasData, Converter={StaticResource InvertBoolConverter}}" />
+
+            <VerticalStackLayout Spacing="16" IsVisible="{Binding HasData}">
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{l:T stats_week}" Style="{StaticResource Caption}" />
+                        <c:BarChartView Values="{Binding WeekValues}" Labels="{Binding WeekLabels}" ColorKey="moss" HeightRequest="130"
+                                        SemanticProperties.Description="{l:T stats_week}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Border Grid.Column="0" Style="{StaticResource Card}" Padding="12">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Percent30}" Style="{StaticResource NumeralLg}" FontSize="28" />
+                            <Label Text="{l:T stats_30}" Style="{StaticResource BodySm}" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Card}" Padding="12">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding BestStreakText}" Style="{StaticResource EmberNumeral}" FontSize="22" />
+                            <Label Text="{l:T stats_best}" Style="{StaticResource BodySm}" FontSize="12" />
+                            <Label Text="{Binding BestStreakHabit}" Style="{StaticResource BodySm}" FontSize="12" LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{l:T per_habit}" Style="{StaticResource Caption}" />
+                    <Picker ItemsSource="{Binding Choices}" SelectedItem="{Binding Selected}" SemanticProperties.Description="{l:T per_habit}" />
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{l:T heatmap}" Style="{StaticResource Caption}" />
+                        <c:HeatmapView Cells="{Binding Heatmap}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{l:T by_weekday}" Style="{StaticResource Caption}" />
+                        <c:BarChartView Values="{Binding WeekdayValues}" Labels="{Binding WeekdayLabels}" ColorKey="{Binding ColorKey}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{l:T weekly}" Style="{StaticResource Caption}" />
+                        <c:LineChartView Values="{Binding WeeklyValues}" ColorKey="{Binding ColorKey}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

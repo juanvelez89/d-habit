@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DHabit.App.Features.AboutPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:l="clr-namespace:DHabit.App"
+    xmlns:c="clr-namespace:DHabit.App.Controls"
+    Title="{l:T about}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16">
+            <c:MarkView WidthRequest="72" HeightRequest="72" HorizontalOptions="Start" />
+            <Label Text="D-Habit" Style="{StaticResource DisplayXl}" FontSize="36" />
+            <Label x:Name="VersionLabel" Style="{StaticResource Caption}" />
+            <Label Text="{l:T tagline}" />
+            <BoxView Style="{StaticResource Divider}" />
+            <Label Text="{l:T licenses}" Style="{StaticResource Caption}" />
+            <Label x:Name="LicenseLabel" Style="{StaticResource BodySm}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+

@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="tab_today" xml:space="preserve"><value>Hoy</value></data>
+  <data name="tab_stats" xml:space="preserve"><value>Estadísticas</value></data>
+  <data name="tab_settings" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="today_progress" xml:space="preserve"><value>{0} de {1}</value></data>
+  <data name="today_all_done" xml:space="preserve"><value>Listo por hoy.</value></data>
+  <data name="today_none_scheduled" xml:space="preserve"><value>Nada programado para hoy.</value></data>
+  <data name="empty_title" xml:space="preserve"><value>Aún no hay hábitos</value></data>
+  <data name="empty_body" xml:space="preserve"><value>Crea el primero y marca tu día.</value></data>
+  <data name="add_habit" xml:space="preserve"><value>Añadir hábito</value></data>
+  <data name="not_scheduled_today" xml:space="preserve"><value>No programados hoy</value></data>
+  <data name="every_day" xml:space="preserve"><value>Todos los días</value></data>
+  <data name="day_one" xml:space="preserve"><value>{0} día</value></data>
+  <data name="day_many" xml:space="preserve"><value>{0} días</value></data>
+  <data name="rest_today" xml:space="preserve"><value>Descanso hoy</value></data>
+  <data name="undo_rest" xml:space="preserve"><value>Quitar descanso</value></data>
+  <data name="edit" xml:space="preserve"><value>Editar</value></data>
+  <data name="archive" xml:space="preserve"><value>Archivar</value></data>
+  <data name="delete" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="restore" xml:space="preserve"><value>Restaurar</value></data>
+  <data name="ok" xml:space="preserve"><value>Aceptar</value></data>
+  <data name="rest_limit" xml:space="preserve"><value>Ya usaste 2 descansos esta semana.</value></data>
+  <data name="habit_limit" xml:space="preserve"><value>Llegaste al máximo de 50 hábitos activos.</value></data>
+  <data name="future_day" xml:space="preserve"><value>Los días futuros no se pueden marcar.</value></data>
+  <data name="detail_best" xml:space="preserve"><value>días seguidos · mejor {0}</value></data>
+  <data name="detail_best_one" xml:space="preserve"><value>día seguido · mejor {0}</value></data>
+  <data name="detail_30" xml:space="preserve"><value>Últimos 30 días</value></data>
+  <data name="detail_all" xml:space="preserve"><value>Histórico</value></data>
+  <data name="detail_total" xml:space="preserve"><value>Días hechos</value></data>
+  <data name="this_week" xml:space="preserve"><value>Esta semana</value></data>
+  <data name="month" xml:space="preserve"><value>Mes</value></data>
+  <data name="editor_new" xml:space="preserve"><value>Nuevo hábito</value></data>
+  <data name="editor_edit" xml:space="preserve"><value>Editar hábito</value></data>
+  <data name="name" xml:space="preserve"><value>Nombre</value></data>
+  <data name="description" xml:space="preserve"><value>Descripción (opcional)</value></data>
+  <data name="color" xml:space="preserve"><value>Color</value></data>
+  <data name="schedule" xml:space="preserve"><value>Programación</value></data>
+  <data name="start_date" xml:space="preserve"><value>Fecha de inicio</value></data>
+  <data name="reminders" xml:space="preserve"><value>Recordatorios</value></data>
+  <data name="add_reminder" xml:space="preserve"><value>Añadir recordatorio</value></data>
+  <data name="name_required" xml:space="preserve"><value>Escribe un nombre.</value></data>
+  <data name="name_too_long" xml:space="preserve"><value>Máximo 60 caracteres.</value></data>
+  <data name="pick_days" xml:space="preserve"><value>Elige al menos un día.</value></data>
+  <data name="delete_title" xml:space="preserve"><value>¿Eliminar este hábito?</value></data>
+  <data name="delete_body" xml:space="preserve"><value>Se borrará todo su historial. No se puede deshacer.</value></data>
+  <data name="stats_week" xml:space="preserve"><value>Esta semana</value></data>
+  <data name="stats_30" xml:space="preserve"><value>Cumplimiento a 30 días</value></data>
+  <data name="stats_best" xml:space="preserve"><value>Mejor racha</value></data>
+  <data name="per_habit" xml:space="preserve"><value>Por hábito</value></data>
+  <data name="heatmap" xml:space="preserve"><value>Últimas 12 semanas</value></data>
+  <data name="by_weekday" xml:space="preserve"><value>Por día de la semana</value></data>
+  <data name="weekly" xml:space="preserve"><value>Cumplimiento semanal</value></data>
+  <data name="no_data" xml:space="preserve"><value>Aún no hay nada que mostrar.</value></data>
+  <data name="theme" xml:space="preserve"><value>Tema</value></data>
+  <data name="theme_system" xml:space="preserve"><value>Sistema</value></data>
+  <data name="theme_light" xml:space="preserve"><value>Claro</value></data>
+  <data name="theme_dark" xml:space="preserve"><value>Oscuro</value></data>
+  <data name="first_day" xml:space="preserve"><value>Primer día de la semana</value></data>
+  <data name="day_ends" xml:space="preserve"><value>Mi día termina a las</value></data>
+  <data name="day_ends_hint" xml:space="preserve"><value>Lo que marques antes de esta hora cuenta para el día anterior.</value></data>
+  <data name="language" xml:space="preserve"><value>Idioma</value></data>
+  <data name="data" xml:space="preserve"><value>Datos</value></data>
+  <data name="export_backup" xml:space="preserve"><value>Exportar backup</value></data>
+  <data name="import_backup" xml:space="preserve"><value>Importar backup</value></data>
+  <data name="last_backup" xml:space="preserve"><value>Último backup: {0}</value></data>
+  <data name="never" xml:space="preserve"><value>nunca</value></data>
+  <data name="delete_all" xml:space="preserve"><value>Borrar todos los datos</value></data>
+  <data name="delete_all_1" xml:space="preserve"><value>¿Borrar todos los datos?</value></data>
+  <data name="delete_all_1_body" xml:space="preserve"><value>Se borrarán todos los hábitos y registros de este dispositivo.</value></data>
+  <data name="delete_all_2" xml:space="preserve"><value>¿Seguro?</value></data>
+  <data name="delete_all_2_body" xml:space="preserve"><value>No hay forma de recuperarlos si no tienes un backup.</value></data>
+  <data name="archived" xml:space="preserve"><value>Hábitos archivados</value></data>
+  <data name="archived_empty" xml:space="preserve"><value>No hay hábitos archivados.</value></data>
+  <data name="about" xml:space="preserve"><value>Acerca de</value></data>
+  <data name="version" xml:space="preserve"><value>Versión {0}</value></data>
+  <data name="licenses" xml:space="preserve"><value>Licencias de fuentes</value></data>
+  <data name="rate" xml:space="preserve"><value>Calificar la app</value></data>
+  <data name="tagline" xml:space="preserve"><value>Un día a la vez. Tus hábitos nunca salen de este dispositivo.</value></data>
+  <data name="import_summary" xml:space="preserve"><value>{0} hábitos, {1} registros, exportado el {2}</value></data>
+  <data name="replace_all" xml:space="preserve"><value>Reemplazar todo</value></data>
+  <data name="import_done" xml:space="preserve"><value>Backup importado.</value></data>
+  <data name="import_title" xml:space="preserve"><value>¿Importar este backup?</value></data>
+  <data name="import_note" xml:space="preserve"><value>Tus datos actuales se reemplazarán. Antes se guarda una copia local.</value></data>
+  <data name="export_done" xml:space="preserve"><value>Backup listo.</value></data>
+  <data name="ob1_title" xml:space="preserve"><value>Un día a la vez.</value></data>
+  <data name="ob1_body" xml:space="preserve"><value>D-Habit te ayuda a construir rutinas simples, sin ruido.</value></data>
+  <data name="ob2_title" xml:space="preserve"><value>Tus datos se quedan aquí.</value></data>
+  <data name="ob2_body" xml:space="preserve"><value>Sin cuenta ni nube. Exporta un backup cuando quieras y guárdalo donde prefieras.</value></data>
+  <data name="ob3_title" xml:space="preserve"><value>Crea tu primer hábito.</value></data>
+  <data name="ob3_body" xml:space="preserve"><value>Elige una sugerencia o crea el tuyo.</value></data>
+  <data name="sug_read" xml:space="preserve"><value>Leer</value></data>
+  <data name="sug_water" xml:space="preserve"><value>Beber agua</value></data>
+  <data name="sug_walk" xml:space="preserve"><value>Caminar</value></data>
+  <data name="sug_meditate" xml:space="preserve"><value>Meditar</value></data>
+  <data name="create_mine" xml:space="preserve"><value>Crear el mío</value></data>
+  <data name="next" xml:space="preserve"><value>Siguiente</value></data>
+  <data name="skip" xml:space="preserve"><value>Omitir</value></data>
+  <data name="notif_body" xml:space="preserve"><value>Un día a la vez. ¿Lo marcamos?</value></data>
+  <data name="notif_denied" xml:space="preserve"><value>Las notificaciones están desactivadas. Actívalas en los ajustes del sistema para recibir recordatorios.</value></data>
+  <data name="notif_many" xml:space="preserve"><value>Con tantos recordatorios, abre la app seguido para que se sigan programando.</value></data>
+  <data name="st_done" xml:space="preserve"><value>hecho</value></data>
+  <data name="st_today" xml:space="preserve"><value>hoy, pendiente</value></data>
+  <data name="st_today_done" xml:space="preserve"><value>hoy, hecho</value></data>
+  <data name="st_missed" xml:space="preserve"><value>no cumplido</value></data>
+  <data name="st_rest" xml:space="preserve"><value>día de descanso</value></data>
+  <data name="st_future" xml:space="preserve"><value>por venir</value></data>
+  <data name="st_extra" xml:space="preserve"><value>extra</value></data>
+  <data name="st_none" xml:space="preserve"><value>no programado</value></data>
+  <data name="check_in" xml:space="preserve"><value>Marcar {0}</value></data>
+  <data name="move_up" xml:space="preserve"><value>Subir</value></data>
+  <data name="move_down" xml:space="preserve"><value>Bajar</value></data>
+  <data name="error" xml:space="preserve"><value>Algo salió mal.</value></data>
+  <data name="db_newer" xml:space="preserve"><value>Estos datos son de una versión más nueva de D-Habit. Actualiza la app para abrirlos.</value></data>
+  <data name="monday" xml:space="preserve"><value>Lunes</value></data>
+  <data name="sunday" xml:space="preserve"><value>Domingo</value></data>
+  <data name="reminder_time" xml:space="preserve"><value>Recordatorio a las {0}</value></data>
+  <data name="remove" xml:space="preserve"><value>Quitar</value></data>
+  <data name="missed_hint" xml:space="preserve"><value>Un día sin marcar es solo información. Retómalo hoy.</value></data>
+</root>
+

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DHabit.App.Features.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:l="clr-namespace:DHabit.App"
+    xmlns:vm="clr-namespace:DHabit.App.ViewModels"
+    x:DataType="vm:SettingsViewModel"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="20">
+            <Label Text="{l:T tab_settings}" Style="{StaticResource Display}" Margin="0,12,0,0" />
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="{l:T theme}" Style="{StaticResource Caption}" />
+                <Picker ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" SemanticProperties.Description="{l:T theme}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="{l:T first_day}" Style="{StaticResource Caption}" />
+                <Picker ItemsSource="{Binding FirstDays}" SelectedItem="{Binding FirstDay}" SemanticProperties.Description="{l:T first_day}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="{l:T day_ends}" Style="{StaticResource Caption}" />
+                <TimePicker Time="{Binding DayEnds}" Format="HH:mm" HorizontalOptions="Start" SemanticProperties.Description="{l:T day_ends}" />
+                <Label Text="{l:T day_ends_hint}" Style="{StaticResource BodySm}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="{l:T language}" Style="{StaticResource Caption}" />
+                <Picker ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" SemanticProperties.Description="{l:T language}" />
+            </VerticalStackLayout>
+
+            <BoxView Style="{StaticResource Divider}" />
+
+            <VerticalStackLayout Spacing="8">
+                <Label Text="{l:T data}" Style="{StaticResource Caption}" />
+                <Label Text="{Binding LastBackup}" Style="{StaticResource BodySm}" />
+                <Button Text="{l:T export_backup}" Command="{Binding ExportCommand}" />
+                <Button Text="{l:T import_backup}" Command="{Binding ImportCommand}" />
+                <Button Text="{l:T archived}" Command="{Binding OpenArchivedCommand}" />
+                <Button Text="{l:T delete_all}" Style="{StaticResource DangerButton}" Command="{Binding DeleteAllCommand}" />
+            </VerticalStackLayout>
+
+            <BoxView Style="{StaticResource Divider}" />
+
+            <VerticalStackLayout Spacing="8">
+                <Button Text="{l:T about}" Command="{Binding OpenAboutCommand}" />
+                <Label Text="{Binding Version}" Style="{StaticResource BodySm}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

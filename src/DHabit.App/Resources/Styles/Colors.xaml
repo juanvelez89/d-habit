@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="PaperLight">#F5F2EA</Color>       <Color x:Key="PaperDark">#141A16</Color>
+    <Color x:Key="PaperRaisedLight">#FFFFFF</Color> <Color x:Key="PaperRaisedDark">#1C241F</Color>
+    <Color x:Key="LineLight">#E2DDD0</Color>        <Color x:Key="LineDark">#2C3630</Color>
+    <Color x:Key="InkLight">#18211C</Color>         <Color x:Key="InkDark">#EEF0EA</Color>
+    <Color x:Key="InkMutedLight">#5B655E</Color>    <Color x:Key="InkMutedDark">#A3ADA5</Color>
+    <Color x:Key="MossLight">#2E6A4D</Color>        <Color x:Key="MossDark">#6FBF92</Color>
+    <Color x:Key="MossSoftLight">#DCEADF</Color>    <Color x:Key="MossSoftDark">#1F3328</Color>
+    <Color x:Key="OnMossLight">#FFFFFF</Color>      <Color x:Key="OnMossDark">#0E1511</Color>
+    <Color x:Key="EmberLight">#D9652B</Color>       <Color x:Key="EmberDark">#F08A4B</Color>
+    <Color x:Key="EmberSoftLight">#FBE3D3</Color>   <Color x:Key="EmberSoftDark">#3A2416</Color>
+    <Color x:Key="EmberInkLight">#A8461A</Color>    <Color x:Key="EmberInkDark">#F5A374</Color>
+    <Color x:Key="OnEmber">#18211C</Color>
+    <Color x:Key="DangerLight">#B3261E</Color>      <Color x:Key="DangerDark">#F2867E</Color>
+
+    <x:Double x:Key="Space1">4</x:Double>
+    <x:Double x:Key="Space2">8</x:Double>
+    <x:Double x:Key="Space3">12</x:Double>
+    <x:Double x:Key="Space4">16</x:Double>
+    <x:Double x:Key="Space6">24</x:Double>
+    <x:Double x:Key="Space8">32</x:Double>
+    <x:Double x:Key="RadiusMd">12</x:Double>
+    <x:Double x:Key="RadiusLg">20</x:Double>
+
+    <Thickness x:Key="PagePadding">16,8,16,16</Thickness>
+</ResourceDictionary>

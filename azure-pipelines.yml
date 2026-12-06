@@ -1,0 +1,35 @@
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: ['*']
+
+stages:
+  - stage: CI
+    jobs:
+      - job: BuildAndTest
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - task: UseDotNet@2
+            inputs:
+              packageType: sdk
+              version: 11.0.x
+              includePreviewVersions: true
+          - script: dotnet build src/DHabit.Core src/DHabit.Data -c Release
+            displayName: Build Core y Data
+          - script: dotnet test tests/DHabit.Core.Tests -c Release --logger trx
+            displayName: Tests
+          - task: PublishTestResults@2
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: VSTest
+              testResultsFiles: '**/*.trx'
+
+  # Release de Android: requiere el keystore como Secure File y la cuenta de servicio de Google Play.
+  # - dotnet workload install maui-android
+  # - dotnet publish src/DHabit.App -f net11.0-android -c Release -p:AndroidPackageFormat=aab
+  # - AndroidSigning / GooglePlayRelease@4 hacia la pista internal o closed
+  # Release de iOS: agente macOS + xcodebuild de la extensión del widget + dotnet publish -f net11.0-ios.

@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DHabit.App.Features.OnboardingPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:l="clr-namespace:DHabit.App"
+    xmlns:c="clr-namespace:DHabit.App.Controls"
+    xmlns:vm="clr-namespace:DHabit.App.ViewModels"
+    x:DataType="vm:OnboardingViewModel"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="24,16,24,24">
+        <Button Grid.Row="0" Text="{l:T skip}" Style="{StaticResource GhostButton}" Command="{Binding SkipCommand}" HorizontalOptions="End" Padding="8,0" />
+
+        <Grid Grid.Row="1">
+            <VerticalStackLayout IsVisible="{Binding IsStep1}" VerticalOptions="Center" Spacing="16">
+                <c:MarkView WidthRequest="140" HeightRequest="140" HorizontalOptions="Start" />
+                <Label Text="{l:T ob1_title}" Style="{StaticResource DisplayXl}" />
+                <Label Text="{l:T ob1_body}" Style="{StaticResource BodySm}" FontSize="18" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout IsVisible="{Binding IsStep2}" VerticalOptions="Center" Spacing="16">
+                <Label Text="{l:T ob2_title}" Style="{StaticResource DisplayXl}" />
+                <Label Text="{l:T ob2_body}" Style="{StaticResource BodySm}" FontSize="18" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout IsVisible="{Binding IsStep3}" VerticalOptions="Center" Spacing="12">
+                <Label Text="{l:T ob3_title}" Style="{StaticResource DisplayXl}" />
+                <Label Text="{l:T ob3_body}" Style="{StaticResource BodySm}" FontSize="18" />
+                <VerticalStackLayout Spacing="8" Margin="0,8,0,0" BindableLayout.ItemsSource="{Binding Suggestions}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Button Text="{Binding ., Converter={StaticResource KeyToTextConverter}}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:OnboardingViewModel}}, x:DataType=vm:OnboardingViewModel, Path=SuggestCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="16">
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                <BoxView WidthRequest="10" HeightRequest="10" CornerRadius="5" Color="{Binding Dot1}" />
+                <BoxView WidthRequest="10" HeightRequest="10" CornerRadius="5" Color="{Binding Dot2}" />
+                <BoxView WidthRequest="10" HeightRequest="10" CornerRadius="5" Color="{Binding Dot3}" />
+            </HorizontalStackLayout>
+            <Button Text="{l:T next}" Style="{StaticResource PrimaryButton}" Command="{Binding NextCommand}" IsVisible="{Binding IsLast, Converter={StaticResource InvertBoolConverter}}" />
+            <Button Text="{l:T create_mine}" Style="{StaticResource PrimaryButton}" Command="{Binding CreateMineCommand}" IsVisible="{Binding IsLast}" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
+

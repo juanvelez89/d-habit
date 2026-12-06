@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;600&display=swap");
+
+/* D-Habit components — CSS only, prefix dh-. Tokens come from tokens.css. */
+body { margin: 0; font-family: var(--font-sans); background: var(--paper); color: var(--ink); }
+.dh-stage { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; padding: var(--space-4) var(--space-6); }
+.dh-col { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) var(--space-6); }
+
+/* Focus */
+.dh-focusable:focus-visible, .dh-btn:focus-visible, .dh-dot:focus-visible {
+  outline: none; box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--focus);
+}
+
+/* Logo lockup */
+.dh-logo { display: inline-flex; align-items: center; gap: 0.3em; color: var(--ink); font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.dh-logo svg { height: 1.15em; width: auto; display: block; }
+.dh-logo .dh-dash { color: var(--ember); }
+.dh-logo-mark .stem, .dh-logo-mark .day { fill: var(--moss); }
+.dh-logo-mark .today { fill: var(--ember); }
+.dh-logo--reverse { color: var(--paper); }
+.dh-logo--reverse .dh-logo-mark .stem, .dh-logo--reverse .dh-logo-mark .day { fill: var(--paper); }
+.dh-tile { display: inline-flex; align-items: center; justify-content: center; padding: var(--space-4) var(--space-6); border-radius: var(--radius-lg); background: var(--moss); }
+
+/* Day dot */
+.dh-dot {
+  --dh-dot: var(--dot-md);
+  position: relative; box-sizing: border-box; flex: none;
+  width: var(--dh-dot); height: var(--dh-dot); border-radius: var(--radius-pill);
+  border: 2px solid var(--line); background: transparent; padding: 0; cursor: pointer;
+}
+.dh-dot--sm { --dh-dot: var(--dot-sm); border-width: 1.5px; cursor: default; }
+.dh-dot--lg { --dh-dot: var(--dot-lg); }
+.dh-dot--done { background: var(--moss); border-color: var(--moss); }
+.dh-dot--today { border-color: var(--ember); }
+.dh-dot--today.dh-dot--done { background: var(--ember); border-color: var(--ember); }
+.dh-dot--missed { border-style: dashed; }
+.dh-dot--rest { background: var(--moss-soft); border-color: var(--moss-soft); }
+.dh-dot--done::after {
+  content: ""; position: absolute; left: 50%; top: 46%;
+  width: 26%; height: 46%; border: solid var(--on-moss); border-width: 0 2px 2px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.dh-dot--today.dh-dot--done::after { border-color: var(--on-ember); }
+.dh-dot--sm.dh-dot--done::after { display: none; }
+.dh-dot-legend { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+
+/* Week strip */
+.dh-week { display: flex; gap: var(--space-3); align-items: center; }
+.dh-week--compact { gap: var(--space-1); }
+.dh-weekday { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+.dh-weekday > span { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+
+/* Habit row */
+.dh-row {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-4); border-radius: var(--radius-md);
+  background: var(--paper-raised); border: 1px solid var(--line); box-shadow: var(--shadow-card);
+  max-width: 560px;
+}
+.dh-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.dh-row__name { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dh-row__meta { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.dh-row--selected { background: var(--moss-soft); border-color: var(--moss-soft); }
+
+/* Streak badge */
+.dh-streak {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 2px var(--space-3) 2px var(--space-2); border-radius: var(--radius-pill);
+  background: var(--ember-soft); color: var(--ember-ink);
+  font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap;
+}
+.dh-streak::before { content: ""; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--ember); }
+.dh-streak b { font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+.dh-streak--zero { background: transparent; color: var(--ink-muted); border: 1px solid var(--line); }
+.dh-streak--zero::before { background: var(--line); }
+.dh-streak-hero { display: flex; align-items: baseline; gap: var(--space-2); }
+.dh-streak-hero b { font-family: var(--font-mono); font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -0.02em; color: var(--ember); }
+.dh-streak-hero span { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+
+/* Button */
+.dh-btn {
+  font: inherit; font-size: 16px; font-weight: 600; line-height: 24px;
+  min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-md);
+  border: 1px solid var(--line); background: var(--paper-raised); color: var(--ink); cursor: pointer;
+}
+.dh-btn--primary { background: var(--moss); border-color: var(--moss); color: var(--on-moss); }
+.dh-btn--ghost { background: transparent; border-color: transparent; color: var(--moss); }
+.dh-btn--danger { background: transparent; border-color: var(--line); color: var(--danger); }
+.dh-btn:disabled { opacity: .45; cursor: not-allowed; }

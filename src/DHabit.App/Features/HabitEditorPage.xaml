@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DHabit.App.Features.HabitEditorPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:l="clr-namespace:DHabit.App"
+    xmlns:vm="clr-namespace:DHabit.App.ViewModels"
+    x:DataType="vm:HabitEditorViewModel"
+    Title="{Binding Title}">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="20">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{l:T name}" Style="{StaticResource Caption}" />
+                    <Entry Text="{Binding Name}" MaxLength="60" ReturnType="Next" SemanticProperties.Description="{l:T name}" />
+                    <Label Text="{Binding NameError}" Style="{StaticResource ErrorText}" IsVisible="{Binding NameError, Converter={StaticResource NotNullConverter}}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{l:T description}" Style="{StaticResource Caption}" />
+                    <Editor Text="{Binding Description}" MaxLength="200" AutoSize="TextChanges" MinimumHeightRequest="60" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{l:T color}" Style="{StaticResource Caption}" />
+                    <FlexLayout Wrap="Wrap" BindableLayout.ItemsSource="{Binding Colors}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ColorChoiceVm">
+                                <Border WidthRequest="44" HeightRequest="44" StrokeShape="RoundRectangle 22" Margin="0,0,8,8"
+                                        BackgroundColor="{Binding Fill}" Stroke="{Binding Stroke}" StrokeThickness="3"
+                                        SemanticProperties.Description="{Binding Key}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HabitEditorViewModel}}, x:DataType=vm:HabitEditorViewModel, Path=PickColorCommand}"
+                                                              CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{l:T schedule}" Style="{StaticResource Caption}" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{l:T every_day}" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding IsDaily}" SemanticProperties.Description="{l:T every_day}" />
+                    </Grid>
+                    <HorizontalStackLayout Spacing="6" IsVisible="{Binding IsWeekdays}" BindableLayout.ItemsSource="{Binding Days}" HorizontalOptions="Center">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DayToggleVm">
+                                <Border WidthRequest="44" HeightRequest="44" StrokeShape="RoundRectangle 22" BackgroundColor="{Binding Background}"
+                                        Stroke="{AppThemeBinding Light={StaticResource LineLight}, Dark={StaticResource LineDark}}" StrokeThickness="1.5"
+                                        SemanticProperties.Description="{Binding FullName}">
+                                    <Label Text="{Binding Letter}" TextColor="{Binding Foreground}" FontFamily="PlexSansSemiBold"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HabitEditorViewModel}}, x:DataType=vm:HabitEditorViewModel, Path=ToggleDayCommand}"
+                                                              CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+                    <Label Text="{Binding DaysError}" Style="{StaticResource ErrorText}" IsVisible="{Binding DaysError, Converter={StaticResource NotNullConverter}}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{l:T start_date}" Style="{StaticResource Caption}" />
+                    <DatePicker Date="{Binding StartDate}" MaximumDate="{Binding MaxStartDate}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{l:T reminders}" Style="{StaticResource Caption}" />
+                    <VerticalStackLayout Spacing="4" BindableLayout.ItemsSource="{Binding Reminders}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ReminderItemVm">
+                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                    <TimePicker Time="{Binding Time}" Format="HH:mm" />
+                                    <Switch Grid.Column="1" IsToggled="{Binding Enabled}" VerticalOptions="Center" />
+                                    <Button Grid.Column="2" Text="{l:T remove}" Style="{StaticResource GhostButton}" Padding="8,0"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HabitEditorViewModel}}, x:DataType=vm:HabitEditorViewModel, Path=RemoveReminderCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Button Text="{l:T add_reminder}" Command="{Binding AddReminderCommand}" HorizontalOptions="Start" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Button Grid.Row="1" Text="{l:T save}" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}"
+                IsEnabled="{Binding CanSave}" Margin="16,0,16,12" />
+    </Grid>
+</ContentPage>

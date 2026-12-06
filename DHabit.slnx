@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DHabit.App/DHabit.App.csproj" />
+    <Project Path="src/DHabit.Core/DHabit.Core.csproj" />
+    <Project Path="src/DHabit.Data/DHabit.Data.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DHabit.Core.Tests/DHabit.Core.Tests.csproj" />
+  </Folder>
+</Solution>

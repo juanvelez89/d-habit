@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DHabit.App.Features.TodayPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:l="clr-namespace:DHabit.App"
+    xmlns:c="clr-namespace:DHabit.App.Controls"
+    xmlns:vm="clr-namespace:DHabit.App.ViewModels"
+    x:DataType="vm:TodayViewModel"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto" Padding="0">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16">
+                <VerticalStackLayout Spacing="2" Margin="0,12,0,0">
+                    <Label Text="{Binding DateText}" Style="{StaticResource Caption}" />
+                    <Label Text="{l:T tab_today}" Style="{StaticResource Display}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="8" IsVisible="{Binding HasScheduled}">
+                    <Label Text="{Binding ProgressText}" Style="{StaticResource BodyStrong}" />
+                    <c:ProgressTrack Value="{Binding ProgressValue}" />
+                </VerticalStackLayout>
+
+                <Label Text="{Binding ProgressText}" Style="{StaticResource BodySm}" IsVisible="{Binding NothingToday}" />
+
+                <VerticalStackLayout IsVisible="{Binding IsEmpty}" Spacing="12" Margin="0,48,0,0" HorizontalOptions="Center">
+                    <c:MarkView WidthRequest="96" HeightRequest="96" HorizontalOptions="Center" />
+                    <Label Text="{l:T empty_title}" Style="{StaticResource Title}" HorizontalTextAlignment="Center" />
+                    <Label Text="{l:T empty_body}" Style="{StaticResource BodySm}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Scheduled}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:HabitRowVm">
+                            <SwipeView>
+                                <SwipeView.RightItems>
+                                    <SwipeItems Mode="Reveal">
+                                        <SwipeItem Text="{Binding RestLabel}"
+                                                   BackgroundColor="{AppThemeBinding Light={StaticResource MossSoftLight}, Dark={StaticResource MossSoftDark}}"
+                                                   Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TodayViewModel}}, x:DataType=vm:TodayViewModel, Path=RestCommand}"
+                                                   CommandParameter="{Binding .}" />
+                                        <SwipeItem Text="{l:T archive}"
+                                                   BackgroundColor="{AppThemeBinding Light={StaticResource LineLight}, Dark={StaticResource LineDark}}"
+                                                   Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TodayViewModel}}, x:DataType=vm:TodayViewModel, Path=ArchiveCommand}"
+                                                   CommandParameter="{Binding .}" />
+                                    </SwipeItems>
+                                </SwipeView.RightItems>
+                                <Border Style="{StaticResource Row}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TodayViewModel}}, x:DataType=vm:TodayViewModel, Path=OpenCommand}" CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
+                                            <Label Text="{Binding Name}" Style="{StaticResource BodyStrong}" LineBreakMode="TailTruncation" />
+                                            <Label Text="{Binding Meta}" Style="{StaticResource BodySm}" LineBreakMode="TailTruncation" />
+                                            <c:DayGrid Cells="{Binding Week}" Compact="True" WidthRequest="98" HorizontalOptions="Start" Margin="0,4,0,0" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="1" Text="{Binding StreakText}" VerticalOptions="Center" FontSize="14" Style="{StaticResource EmberNumeral}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding StreakZero}" Value="True">
+                                                    <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource InkMutedLight}, Dark={StaticResource InkMutedDark}}" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                        <c:DayDot Grid.Column="2" Size="Lg" State="{Binding State}" ColorKey="{Binding ColorKey}"
+                                                  Description="{Binding DotDescription}"
+                                                  Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TodayViewModel}}, x:DataType=vm:TodayViewModel, Path=ToggleCommand}"
+                                                  CommandParameter="{Binding .}" />
+                                    </Grid>
+                                </Border>
+                            </SwipeView>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="{Binding HasOthers}" Spacing="8">
+                    <Button Text="{l:T not_scheduled_today}" Style="{StaticResource GhostButton}" Command="{Binding ToggleOthersCommand}" HorizontalOptions="Start" Padding="0" />
+                    <VerticalStackLayout Spacing="8" IsVisible="{Binding OthersExpanded}" BindableLayout.ItemsSource="{Binding Others}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:HabitRowVm">
+                                <Border Style="{StaticResource Row}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TodayViewModel}}, x:DataType=vm:TodayViewModel, Path=OpenCommand}" CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                                            <Label Text="{Binding Name}" Style="{StaticResource BodyStrong}" LineBreakMode="TailTruncation" />
+                                            <Label Text="{Binding Meta}" Style="{StaticResource BodySm}" />
+                                        </VerticalStackLayout>
+                                        <c:DayDot Grid.Column="1" Size="Lg" State="{Binding State}" ColorKey="{Binding ColorKey}"
+                                                  Description="{Binding DotDescription}"
+                                                  Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TodayViewModel}}, x:DataType=vm:TodayViewModel, Path=ToggleCommand}"
+                                                  CommandParameter="{Binding .}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Button Grid.Row="1" Text="{l:T add_habit}" Style="{StaticResource PrimaryButton}" Command="{Binding AddCommand}" Margin="16,0,16,12" />
+    </Grid>
+</ContentPage>
+
+

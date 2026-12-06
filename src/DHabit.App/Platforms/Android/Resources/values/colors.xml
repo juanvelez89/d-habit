@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#2E6A4D</color>
+    <color name="colorPrimaryDark">#2E6A4D</color>
+    <color name="colorAccent">#2E6A4D</color>
+    <color name="dh_paper">#F5F2EA</color>
+    <color name="dh_paper_raised">#FFFFFF</color>
+    <color name="dh_line">#E2DDD0</color>
+    <color name="dh_ink">#18211C</color>
+    <color name="dh_ink_muted">#5B655E</color>
+    <color name="dh_moss">#2E6A4D</color>
+    <color name="dh_moss_soft">#DCEADF</color>
+    <color name="dh_ember">#D9652B</color>
+    <color name="dh_ember_ink">#A8461A</color>
+    <color name="dh_on_ember">#18211C</color>
+</resources>

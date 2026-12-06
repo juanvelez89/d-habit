@@ -1,0 +1,12 @@
+bin/
+obj/
+*.user
+.vs/
+*.db3
+*.db3-wal
+*.db3-shm
+*.keystore
+*.jks
+TestResults/
+signing/
+artifacts/

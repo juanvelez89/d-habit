@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DHabit.App.Features.ArchivedPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:l="clr-namespace:DHabit.App"
+    xmlns:vm="clr-namespace:DHabit.App.ViewModels"
+    x:DataType="vm:ArchivedViewModel"
+    Title="{l:T archived}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="8">
+            <Label Text="{l:T archived_empty}" Style="{StaticResource BodySm}" IsVisible="{Binding IsEmpty}" />
+            <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Items}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HabitRowVm">
+                        <Border Style="{StaticResource Row}">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="4">
+                                <VerticalStackLayout VerticalOptions="Center">
+                                    <Label Text="{Binding Name}" Style="{StaticResource BodyStrong}" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Meta}" Style="{StaticResource BodySm}" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="{l:T restore}" Style="{StaticResource GhostButton}" Padding="8,0"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ArchivedViewModel}}, x:DataType=vm:ArchivedViewModel, Path=RestoreCommand}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Grid.Column="2" Text="{l:T delete}" Style="{StaticResource GhostButton}" Padding="8,0"
+                                        TextColor="{AppThemeBinding Light={StaticResource DangerLight}, Dark={StaticResource DangerDark}}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ArchivedViewModel}}, x:DataType=vm:ArchivedViewModel, Path=DeleteCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

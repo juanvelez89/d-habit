@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="DHabit.App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:l="clr-namespace:DHabit.App"
+    xmlns:f="clr-namespace:DHabit.App.Features"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarBackgroundColor="{AppThemeBinding Light={StaticResource PaperRaisedLight}, Dark={StaticResource PaperRaisedDark}}"
+    Shell.TabBarTitleColor="{AppThemeBinding Light={StaticResource MossLight}, Dark={StaticResource MossDark}}"
+    Shell.TabBarUnselectedColor="{AppThemeBinding Light={StaticResource InkMutedLight}, Dark={StaticResource InkMutedDark}}"
+    Shell.BackgroundColor="{AppThemeBinding Light={StaticResource PaperLight}, Dark={StaticResource PaperDark}}"
+    Shell.ForegroundColor="{AppThemeBinding Light={StaticResource MossLight}, Dark={StaticResource MossDark}}"
+    Shell.TitleColor="{AppThemeBinding Light={StaticResource InkLight}, Dark={StaticResource InkDark}}">
+
+    <TabBar>
+        <ShellContent Title="{l:T tab_today}" Icon="tab_today" ContentTemplate="{DataTemplate f:TodayPage}" Route="today" />
+        <ShellContent Title="{l:T tab_stats}" Icon="tab_stats" ContentTemplate="{DataTemplate f:StatsPage}" Route="stats" />
+        <ShellContent Title="{l:T tab_settings}" Icon="tab_settings" ContentTemplate="{DataTemplate f:SettingsPage}" Route="settings" />
+    </TabBar>
+</Shell>

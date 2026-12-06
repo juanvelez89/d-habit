@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:orientation="vertical" android:padding="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="D-Habit" android:textColor="@color/dh_ink" android:textSize="16sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="1/3" android:textColor="@color/dh_ember_ink" android:textSize="14sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Read 20 pages" android:textColor="@color/dh_ink" android:textSize="15sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="10dp" android:fontFamily="monospace" android:text="12 days" android:textColor="@color/dh_ember_ink" android:textSize="12sp" />
+        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:padding="6dp" android:src="@drawable/widget_dot_pending" android:contentDescription="@null" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Meditate" android:textColor="@color/dh_ink" android:textSize="15sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="10dp" android:fontFamily="monospace" android:text="3 days" android:textColor="@color/dh_ember_ink" android:textSize="12sp" />
+        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:padding="6dp" android:src="@drawable/widget_dot_done" android:contentDescription="@null" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Walk" android:textColor="@color/dh_ink" android:textSize="15sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="10dp" android:fontFamily="monospace" android:text="" android:textColor="@color/dh_ember_ink" android:textSize="12sp" />
+        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:padding="6dp" android:src="@drawable/widget_dot_pending" android:contentDescription="@null" />
+    </LinearLayout>
+</LinearLayout>
