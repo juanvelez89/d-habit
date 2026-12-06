@@ -1,4 +1,4 @@
-using Android.App;
+﻿using Android.App;
 using Android.Appwidget;
 using Android.Content;
 using Android.Widget;
@@ -99,8 +99,10 @@ public class TodayWidgetProvider : AppWidgetProvider
             foreach (var id in ids)
             {
                 var options = mgr.GetAppWidgetOptions(id);
+                // La app es solo vertical: la altura visible es la máxima (portrait); si no existe, la mínima.
+                int maxHeight = options?.GetInt(AppWidgetManager.OptionAppwidgetMaxHeight, 0) ?? 0;
                 int minHeight = options?.GetInt(AppWidgetManager.OptionAppwidgetMinHeight, 110) ?? 110;
-                int capacity = Math.Clamp((minHeight - 56) / 44, 1, Rows.Length);
+                int capacity = Math.Clamp((Math.Max(maxHeight, minHeight) - 60) / 44, 1, Rows.Length);
 
                 var rv = new RemoteViews(context.PackageName, Resource.Layout.today_widget);
                 rv.SetTextViewText(Resource.Id.title, Loc.T("tab_today"));
@@ -162,3 +164,4 @@ public sealed class AndroidWidgetUpdater : IWidgetUpdater
         catch (Exception) { }
     }
 }
+
