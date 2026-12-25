@@ -59,7 +59,7 @@ jobs:
           tail -n 10 build.log | while IFS= read -r line; do echo "::warning::$line"; done
 
       - name: Subir .app del simulador
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: DHabit-iossimulator
           path: src/DHabit.App/bin/Debug/net11.0-ios/iossimulator-arm64/*.app
