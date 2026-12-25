@@ -30,6 +30,17 @@ dotnet build src/DHabit.App -f net11.0-android                        # compilar
 dotnet build src/DHabit.App -f net11.0-android -t:Run                 # instalar y ejecutar en emulador/dispositivo
 ```
 
+En macOS, `-p:IosOnly=true` compila solo iOS sin requerir la carga de trabajo de Android:
+
+```bash
+dotnet build src/DHabit.App -f net11.0-ios -p:IosOnly=true -p:RuntimeIdentifier=iossimulator-arm64
+```
+
+## CI
+
+- Azure Pipelines (`azure-pipelines.yml`): compila Core y Data y ejecuta las pruebas.
+- GitHub Actions (`.github/workflows/ios.yml`): en el runner `xcode-27` (Xcode 27.3, que exige .NET para iOS 27.3) ejecuta las pruebas y compila la app para el simulador de iOS sin firmar. El `.app` queda como artefacto durante 7 días. Si falla la compilación, los errores aparecen como anotaciones de la ejecución.
+
 ## Estado
 
 | Función de la especificación | Estado |
@@ -43,6 +54,8 @@ dotnet build src/DHabit.App -f net11.0-android -t:Run                 # instalar
 | Temas claro/oscuro, español/inglés, onboarding | Hecho |
 | Widget de Android (C#) | Hecho, sin probar en dispositivo |
 | Widget de iOS (Swift) | Pendiente: ver `native/ios-widget/README.md` |
+| iOS: compilación en CI (simulador, sin firmar) | Hecho (GitHub Actions) |
+| iOS: firma y subida a TestFlight | Pendiente |
 | iOS: entitlements/App Group, `PrivacyInfo.xcprivacy` revisado | Pendiente (requiere Mac) |
 
 ## Pendiente de decidir (ver §12 de la especificación)

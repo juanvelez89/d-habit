@@ -1,0 +1,67 @@
+name: iOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-ios:
+    name: Compilar iOS (simulador, sin firmar)
+    # .NET para iOS exige Xcode 27.3, que solo trae la imagen xcode-27 (arm64).
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Seleccionar Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: "27.3"
+
+      - name: Instalar .NET 11
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 11.0.x
+          dotnet-quality: preview
+
+      - name: Instalar carga de trabajo MAUI iOS
+        run: dotnet workload install maui-ios
+
+      - name: Tests de dominio
+        run: dotnet test tests/DHabit.Core.Tests -c Release
+
+      - name: Compilar app para simulador de iOS
+        run: |
+          set -o pipefail
+          dotnet build src/DHabit.App \
+            -f net11.0-ios \
+            -p:IosOnly=true \
+            -c Debug \
+            -p:RuntimeIdentifier=iossimulator-arm64 \
+            -p:EnableCodeSigning=false \
+            -clp:NoSummary 2>&1 | tee build.log
+
+      - name: Publicar errores como anotaciones
+        if: failure()
+        run: |
+          grep -E "error|Error" build.log | sort -u | head -n 10 | while IFS= read -r line; do
+            echo "::error::${line//$'\n'/ }"
+          done
+          tail -n 10 build.log | while IFS= read -r line; do echo "::warning::$line"; done
+
+      - name: Subir .app del simulador
+        uses: actions/upload-artifact@v6
+        with:
+          name: DHabit-iossimulator
+          path: src/DHabit.App/bin/Debug/net11.0-ios/iossimulator-arm64/*.app
+          if-no-files-found: warn
+          retention-days: 7
