@@ -13,7 +13,8 @@ concurrency:
 jobs:
   build-ios:
     name: Compilar iOS (simulador, sin firmar)
-    runs-on: macos-26
+    # Intel: los runners arm64 de macOS tienen colas largas por falta de capacidad.
+    runs-on: macos-26-intel
     timeout-minutes: 60
     env:
       DOTNET_NOLOGO: true
@@ -43,13 +44,13 @@ jobs:
           dotnet build src/DHabit.App
           -f net11.0-ios
           -c Debug
-          -p:RuntimeIdentifier=iossimulator-arm64
+          -p:RuntimeIdentifier=iossimulator-x64
           -p:EnableCodeSigning=false
 
       - name: Subir .app del simulador
         uses: actions/upload-artifact@v4
         with:
           name: DHabit-iossimulator
-          path: src/DHabit.App/bin/Debug/net11.0-ios/iossimulator-arm64/*.app
+          path: src/DHabit.App/bin/Debug/net11.0-ios/iossimulator-x64/*.app
           if-no-files-found: warn
           retention-days: 7
