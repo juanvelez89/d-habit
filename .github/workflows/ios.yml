@@ -43,7 +43,7 @@ jobs:
         run: >
           dotnet build src/DHabit.App
           -f net11.0-ios
-          -p:TargetFrameworks=net11.0-ios
+          -p:IosOnly=true
           -c Debug
           -p:RuntimeIdentifier=iossimulator-x64
           -p:EnableCodeSigning=false
