@@ -1,0 +1,55 @@
+name: iOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-ios:
+    name: Compilar iOS (simulador, sin firmar)
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Seleccionar Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Instalar .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+          dotnet-quality: preview
+
+      - name: Instalar carga de trabajo MAUI iOS
+        run: dotnet workload install maui-ios
+
+      - name: Tests de dominio
+        run: dotnet test tests/DHabit.Core.Tests -c Release
+
+      - name: Compilar app para simulador de iOS
+        run: >
+          dotnet build src/DHabit.App
+          -f net11.0-ios
+          -c Debug
+          -p:RuntimeIdentifier=iossimulator-arm64
+          -p:EnableCodeSigning=false
+
+      - name: Subir .app del simulador
+        uses: actions/upload-artifact@v4
+        with:
+          name: DHabit-iossimulator
+          path: src/DHabit.App/bin/Debug/net11.0-ios/iossimulator-arm64/*.app
+          if-no-files-found: warn
+          retention-days: 7
