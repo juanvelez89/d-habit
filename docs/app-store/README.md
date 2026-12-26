@@ -13,6 +13,21 @@ Generadas con el workflow `.github/workflows/ios-screenshots.yml` (simuladores d
 2. Con el idioma principal (EspaÃ±ol) seleccionado, arrastra las de `iphone-6.9/` al apartado de iPhone 6,9" y las de `ipad-13/` al de iPad 13".
 3. Si aÃ±ades la localizaciÃ³n en inglÃ©s y no subes capturas propias, App Store usa las del idioma principal.
 
+## Encabezado de la página del producto (iOS 27)
+
+| Archivo | Idioma | Tamaño |
+| --- | --- | --- |
+| `header/header-es.png` | Español | 3840×1646 (21:9), PNG sin transparencia |
+| `header/header-en.png` | Inglés | 3840×1646 (21:9), PNG sin transparencia |
+
+Logo y texto dentro de la zona segura (1646×661 centrada). Se sube en «Encabezado y resultados de la búsqueda» ? Encabezado ? Cargar. No se usa para resultados de búsqueda: ahí se prefieren las capturas.
+
+Regenerar (Windows, PowerShell):
+
+```powershell
+docs/app-store/header/generate-header.ps1 -Out "$PWD/docs/app-store/header/header-es.png" -Line1 "Un día a la vez." -Line2 "Sin cuenta. Sin nube." -FontDir "$PWD/src/DHabit.App/Resources/Fonts"
+```
+
 ## Pendiente
 
 - Repetir la generaciÃ³n para tener las 5 pantallas tambiÃ©n en iPad y versiones en espaÃ±ol (lanzar Â«iOS capturasÂ» con Run workflow).
