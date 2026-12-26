@@ -59,7 +59,7 @@ OTROS DETALLES
 • Define a qué hora termina tu día si te acuestas tarde.
 • Pensada para la accesibilidad: contraste alto y etiquetas para lectores de pantalla.
 
-D-Habit se paga una sola vez: sin suscripciones ni compras dentro de la app.
+D-Habit es gratuita: sin suscripciones, sin compras dentro de la app y sin anuncios.
 ```
 
 ## English (en-US)
@@ -119,12 +119,12 @@ OTHER DETAILS
 • Set when your day ends if you go to bed late.
 • Built with accessibility in mind: high contrast and screen reader labels.
 
-D-Habit is a one-time purchase: no subscriptions and no in-app purchases.
+D-Habit is free: no subscriptions, no in-app purchases and no ads.
 ```
 
 ## Notas para el envío
 
 - Categoría sugerida: Salud y bienestar (alternativa: Productividad).
 - Clasificación de edad: Todos. Seguridad de los datos: «No se recopilan datos» / «No se comparten datos».
-- «Se paga una sola vez» solo es cierto si fijas la app como de pago en Play Console; si decides gratuita, quita esa última línea.
+- Precio: gratuita. En Play Console, una app publicada como gratuita no puede pasar después a ser de pago.
 - Gráficos: ver `docs/play-store/assets/`.
