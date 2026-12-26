@@ -2,9 +2,6 @@ name: iOS capturas
 
 on:
   workflow_dispatch:
-  # Temporal, para probar antes del merge. Quitar al fusionar.
-  push:
-    branches: [feat/ios-screenshots]
 
 jobs:
   screenshots:
