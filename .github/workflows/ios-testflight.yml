@@ -1,0 +1,121 @@
+name: iOS TestFlight
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+jobs:
+  testflight:
+    name: Firmar y subir a TestFlight
+    # .NET para iOS exige Xcode 27.3, que solo trae la imagen xcode-27 (arm64).
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      ASC_KEY_ID: R6B2769ZJ7
+      ASC_ISSUER_ID: 10bcd0ac-0459-4aae-9662-c981c3dd1c48
+      CODESIGN_KEY: 'Apple Distribution: Juan Daniel Velez Gonzalez (KMS956LA6H)'
+      CODESIGN_PROVISION: D-Habit App Store
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Seleccionar Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: "27.3"
+
+      - name: Instalar .NET 11
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 11.0.x
+          dotnet-quality: preview
+
+      - name: Instalar carga de trabajo MAUI iOS
+        run: dotnet workload install maui-ios
+
+      - name: Tests de dominio
+        run: dotnet test tests/DHabit.Core.Tests -c Release
+
+      - name: Instalar certificado y perfil de distribución
+        env:
+          IOS_P12_BASE64: ${{ secrets.IOS_P12_BASE64 }}
+          IOS_P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
+          IOS_PROFILE_BASE64: ${{ secrets.IOS_PROFILE_BASE64 }}
+        run: |
+          set -euo pipefail
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PW="$(uuidgen)"
+          echo "$IOS_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$KEYCHAIN_PW" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PW" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -P "$IOS_P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PW" "$KEYCHAIN" > /dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/cert.p12"
+
+          PROFILE="$RUNNER_TEMP/profile.mobileprovision"
+          echo "$IOS_PROFILE_BASE64" | base64 --decode > "$PROFILE"
+          UUID=$(security cms -D -i "$PROFILE" | plutil -extract UUID raw -)
+          for dir in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$dir"
+            cp "$PROFILE" "$dir/$UUID.mobileprovision"
+          done
+          security find-identity -v -p codesigning "$KEYCHAIN"
+
+      - name: Compilar y firmar .ipa
+        run: |
+          set -o pipefail
+          dotnet publish src/DHabit.App \
+            -f net11.0-ios \
+            -c Release \
+            -p:IosOnly=true \
+            -p:RuntimeIdentifier=ios-arm64 \
+            -p:ArchiveOnBuild=true \
+            -p:CodesignKey="$CODESIGN_KEY" \
+            -p:CodesignProvision="$CODESIGN_PROVISION" \
+            -p:ApplicationVersion=${{ github.run_number }} \
+            -clp:NoSummary 2>&1 | tee build.log
+          IPA=$(find src/DHabit.App/bin/Release -name "*.ipa" | head -n 1)
+          test -n "$IPA"
+          echo "IPA=$IPA" >> "$GITHUB_ENV"
+
+      - name: Publicar errores como anotaciones
+        if: failure()
+        run: |
+          [ -f build.log ] || exit 0
+          grep -E "error|Error" build.log | sort -u | head -n 10 | while IFS= read -r line; do echo "::error::$line"; done
+          tail -n 10 build.log | while IFS= read -r line; do echo "::warning::$line"; done
+
+      - name: Subir .ipa como artefacto
+        uses: actions/upload-artifact@v6
+        with:
+          name: DHabit-ios-${{ github.run_number }}
+          path: ${{ env.IPA }}
+          retention-days: 14
+
+      - name: Subir a TestFlight
+        env:
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8"
+          xcrun altool --upload-app --type ios --file "$IPA" \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee upload.log
+          if ! grep -q "UPLOAD SUCCEEDED" upload.log; then
+            grep -iE "error|failed" upload.log | head -n 10 | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          fi
+
+      - name: Limpiar llavero y clave
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true
+          rm -f "$HOME/.appstoreconnect/private_keys/"*.p8
