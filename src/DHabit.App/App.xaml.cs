@@ -19,6 +19,13 @@ public partial class App : Application
     protected override Window CreateWindow(IActivationState? activationState)
     {
         var window = new Window();
+#if DEBUG
+        if (ScreenshotMode.Scene is { Length: > 0 } scene)
+        {
+            window.Page = ScreenshotMode.Prepare(_services, scene);
+            return window;
+        }
+#endif
         try
         {
             var svc = _services.GetRequiredService<HabitService>();

@@ -1,0 +1,115 @@
+name: iOS capturas
+
+on:
+  workflow_dispatch:
+
+jobs:
+  screenshots:
+    name: Capturas App Store (iPhone 6,9" y iPad 13")
+    # .NET para iOS exige Xcode 27.3, que solo trae la imagen xcode-27 (arm64).
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      BUNDLE_ID: com.dhabit.app
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Seleccionar Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: "27.3"
+
+      - name: Instalar .NET 11
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 11.0.x
+          dotnet-quality: preview
+
+      - name: Instalar carga de trabajo MAUI iOS
+        run: dotnet workload install maui-ios
+
+      - name: Compilar app (Debug, simulador)
+        run: |
+          set -o pipefail
+          dotnet build src/DHabit.App \
+            -f net11.0-ios \
+            -c Debug \
+            -p:IosOnly=true \
+            -p:RuntimeIdentifier=iossimulator-arm64 \
+            -clp:NoSummary 2>&1 | tee build.log
+          APP=$(find src/DHabit.App/bin/Debug/net11.0-ios/iossimulator-arm64 -maxdepth 1 -name "*.app" | head -n 1)
+          test -n "$APP"
+          echo "APP=$APP" >> "$GITHUB_ENV"
+
+      - name: Simuladores disponibles
+        run: xcrun simctl list devices available
+
+      - name: Hacer capturas
+        run: |
+          set -euo pipefail
+          pick() { xcrun simctl list devices available -j | jq -r --arg re "$1" '[.devices[][] | select(.name | test($re))] | last | .udid // empty'; }
+          IPHONE=$(pick 'iPhone [0-9]+ Pro Max')
+          IPAD=$(pick 'iPad Pro 13')
+          test -n "$IPHONE" && test -n "$IPAD"
+
+          shoot() {
+            local udid=$1 folder=$2
+            xcrun simctl boot "$udid" || true
+            xcrun simctl bootstatus "$udid" -b
+            xcrun simctl status_bar "$udid" override --time "9:41" --batteryState charged --batteryLevel 100 \
+              --wifiBars 3 --cellularMode active --cellularBars 4 --dataNetwork wifi
+            xcrun simctl install "$udid" "$APP"
+            # Primer arranque más lento (simulador recién iniciado): calentar antes de capturar.
+            SIMCTL_CHILD_DHABIT_SCREENSHOT=today xcrun simctl launch "$udid" "$BUNDLE_ID"
+            sleep 30
+            for lang in es en; do
+              n=1
+              for scene in today detail stats dark data; do
+                if [ "$scene" = dark ]; then xcrun simctl ui "$udid" appearance dark; else xcrun simctl ui "$udid" appearance light; fi
+                xcrun simctl terminate "$udid" "$BUNDLE_ID" 2>/dev/null || true
+                SIMCTL_CHILD_DHABIT_SCREENSHOT=$scene SIMCTL_CHILD_DHABIT_LANG=$lang xcrun simctl launch "$udid" "$BUNDLE_ID"
+                mkdir -p "screenshots/$folder/$lang"
+                out="screenshots/$folder/$lang/$n-$scene.png"
+                for try in 1 2 3; do
+                  sleep 15
+                  xcrun simctl io "$udid" screenshot "$out"
+                  # Pantalla de carga = color casi plano = PNG pequeño. Las pantallas reales pasan de 150 KB.
+                  [ "$(stat -f%z "$out")" -gt 150000 ] && break
+                  echo "::warning::$folder/$lang/$scene: intento $try parece la pantalla de carga, reintentando"
+                done
+                n=$((n+1))
+              done
+            done
+            xcrun simctl shutdown "$udid"
+          }
+
+          shoot "$IPHONE" iphone-6.9
+          shoot "$IPAD" ipad-13
+          for f in screenshots/*/*/*.png; do echo "$f $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/{printf "%s ", $2}')"; done
+
+      - name: Diagnóstico si falla el arranque
+        if: failure()
+        run: |
+          [ -n "${APP:-}" ] || exit 0
+          codesign -dv "$APP" 2>&1 | head -n 4 | while IFS= read -r l; do echo "::warning::codesign: $l"; done
+          CRASH=$(ls -t ~/Library/Logs/DiagnosticReports/*DHabit* 2>/dev/null | head -n 1 || true)
+          if [ -n "$CRASH" ]; then
+            grep -E "exception|Exception|termination|Termination|reason|\"type\"|Terminating" "$CRASH" | head -n 8 | while IFS= read -r l; do echo "::warning::crash: ${l:0:400}"; done
+          else
+            echo "::warning::Sin informe de cierre en DiagnosticReports"
+          fi
+
+      - name: Publicar errores como anotaciones
+        if: failure()
+        run: |
+          [ -f build.log ] || exit 0
+          grep -E "error|Error" build.log | sort -u | head -n 10 | while IFS= read -r line; do echo "::error::$line"; done
+
+      - name: Subir capturas
+        uses: actions/upload-artifact@v6
+        with:
+          name: capturas-app-store
+          path: screenshots/
+          retention-days: 14
