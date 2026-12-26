@@ -64,13 +64,16 @@ jobs:
             xcrun simctl status_bar "$udid" override --time "9:41" --batteryState charged --batteryLevel 100 \
               --wifiBars 3 --cellularMode active --cellularBars 4 --dataNetwork wifi
             xcrun simctl install "$udid" "$APP"
+            # Primer arranque más lento (simulador recién iniciado): calentar antes de capturar.
+            SIMCTL_CHILD_DHABIT_SCREENSHOT=today xcrun simctl launch "$udid" "$BUNDLE_ID"
+            sleep 30
             for lang in es en; do
               n=1
               for scene in today detail stats dark data; do
                 if [ "$scene" = dark ]; then xcrun simctl ui "$udid" appearance dark; else xcrun simctl ui "$udid" appearance light; fi
                 xcrun simctl terminate "$udid" "$BUNDLE_ID" 2>/dev/null || true
                 SIMCTL_CHILD_DHABIT_SCREENSHOT=$scene SIMCTL_CHILD_DHABIT_LANG=$lang xcrun simctl launch "$udid" "$BUNDLE_ID"
-                sleep 10
+                sleep 15
                 mkdir -p "screenshots/$folder/$lang"
                 xcrun simctl io "$udid" screenshot "screenshots/$folder/$lang/$n-$scene.png"
                 n=$((n+1))

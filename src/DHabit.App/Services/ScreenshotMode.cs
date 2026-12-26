@@ -21,21 +21,30 @@ public static class ScreenshotMode
 
     public static Page Prepare(IServiceProvider services, string scene)
     {
-        var svc = services.GetRequiredService<HabitService>();
-        var lang = Lang;
-        var settings = new AppSettings
+        var placeholder = new ContentPage { BackgroundColor = Color.FromArgb("#2E6A4D") };
+        _ = Task.Run(async () =>
         {
-            Language = lang,
-            Theme = scene == "dark" ? ThemeSetting.Dark : ThemeSetting.Light,
-            OnboardingDone = true,
-        };
-        var today = DateOnly.FromDateTime(DateTime.Now);
-        var (habits, checkIns) = Seed(today, lang);
-        svc.ImportAsync(new ImportedData(settings, habits, checkIns)).GetAwaiter().GetResult();
+            var lang = Lang;
+            var settings = new AppSettings
+            {
+                Language = lang,
+                Theme = scene == "dark" ? ThemeSetting.Dark : ThemeSetting.Light,
+                OnboardingDone = true,
+            };
+            var (habits, checkIns) = Seed(DateOnly.FromDateTime(DateTime.Now), lang);
+            await services.GetRequiredService<HabitService>().ImportAsync(new ImportedData(settings, habits, checkIns));
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                Loc.SetLanguage(lang);
+                ThemeService.Apply(settings.Theme);
+                Application.Current!.Windows[0].Page = BuildPage(services, scene, habits[0].Id);
+            });
+        });
+        return placeholder;
+    }
 
-        Loc.SetLanguage(lang);
-        ThemeService.Apply(settings.Theme);
-
+    static Page BuildPage(IServiceProvider services, string scene, Guid firstHabit)
+    {
         if (scene == "data")
         {
             var page = services.GetRequiredService<OnboardingPage>();
@@ -47,7 +56,7 @@ public static class ScreenshotMode
         var target = scene switch
         {
             "stats" => "//stats",
-            "detail" => $"{nameof(HabitDetailPage)}?id={habits[0].Id}",
+            "detail" => $"{nameof(HabitDetailPage)}?id={firstHabit}",
             _ => null,
         };
         if (target is not null)
