@@ -73,9 +73,15 @@ jobs:
                 if [ "$scene" = dark ]; then xcrun simctl ui "$udid" appearance dark; else xcrun simctl ui "$udid" appearance light; fi
                 xcrun simctl terminate "$udid" "$BUNDLE_ID" 2>/dev/null || true
                 SIMCTL_CHILD_DHABIT_SCREENSHOT=$scene SIMCTL_CHILD_DHABIT_LANG=$lang xcrun simctl launch "$udid" "$BUNDLE_ID"
-                sleep 15
                 mkdir -p "screenshots/$folder/$lang"
-                xcrun simctl io "$udid" screenshot "screenshots/$folder/$lang/$n-$scene.png"
+                out="screenshots/$folder/$lang/$n-$scene.png"
+                for try in 1 2 3; do
+                  sleep 15
+                  xcrun simctl io "$udid" screenshot "$out"
+                  # Pantalla de carga = color casi plano = PNG pequeño. Las pantallas reales pasan de 150 KB.
+                  [ "$(stat -f%z "$out")" -gt 150000 ] && break
+                  echo "::warning::$folder/$lang/$scene: intento $try parece la pantalla de carga, reintentando"
+                done
                 n=$((n+1))
               done
             done

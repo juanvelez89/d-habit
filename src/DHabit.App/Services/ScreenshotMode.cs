@@ -2,7 +2,7 @@
 using DHabit.App.Features;
 using DHabit.App.ViewModels;
 using DHabit.Core;
-using DHabit.Core.Backup;
+using DHabit.Core.Abstractions;
 using DHabit.Core.Domain;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -24,21 +24,31 @@ public static class ScreenshotMode
         var placeholder = new ContentPage { BackgroundColor = Color.FromArgb("#2E6A4D") };
         _ = Task.Run(async () =>
         {
-            var lang = Lang;
-            var settings = new AppSettings
+            try
             {
-                Language = lang,
-                Theme = scene == "dark" ? ThemeSetting.Dark : ThemeSetting.Light,
-                OnboardingDone = true,
-            };
-            var (habits, checkIns) = Seed(DateOnly.FromDateTime(DateTime.Now), lang);
-            await services.GetRequiredService<HabitService>().ImportAsync(new ImportedData(settings, habits, checkIns));
-            MainThread.BeginInvokeOnMainThread(() =>
+                var lang = Lang;
+                var settings = new AppSettings
+                {
+                    Language = lang,
+                    Theme = scene == "dark" ? ThemeSetting.Dark : ThemeSetting.Light,
+                    OnboardingDone = true,
+                };
+                var (habits, checkIns) = Seed(DateOnly.FromDateTime(DateTime.Now), lang);
+                // Directo a los repositorios: sin reprogramar recordatorios (lento recién arrancado el simulador).
+                await services.GetRequiredService<IHabitRepository>().ReplaceAllAsync(habits, checkIns);
+                await services.GetRequiredService<ISettingsRepository>().SaveAsync(settings);
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    Loc.SetLanguage(lang);
+                    ThemeService.Apply(settings.Theme);
+                    Application.Current!.Windows[0].Page = BuildPage(services, scene, habits[0].Id);
+                });
+            }
+            catch (Exception ex)
             {
-                Loc.SetLanguage(lang);
-                ThemeService.Apply(settings.Theme);
-                Application.Current!.Windows[0].Page = BuildPage(services, scene, habits[0].Id);
-            });
+                MainThread.BeginInvokeOnMainThread(() =>
+                    placeholder.Content = new Label { Text = ex.ToString(), TextColor = Colors.White, Margin = 24, FontSize = 12 });
+            }
         });
         return placeholder;
     }
