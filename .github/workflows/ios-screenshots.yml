@@ -41,7 +41,6 @@ jobs:
             -c Debug \
             -p:IosOnly=true \
             -p:RuntimeIdentifier=iossimulator-arm64 \
-            -p:EnableCodeSigning=false \
             -clp:NoSummary 2>&1 | tee build.log
           APP=$(find src/DHabit.App/bin/Debug/net11.0-ios/iossimulator-arm64 -maxdepth 1 -name "*.app" | head -n 1)
           test -n "$APP"
@@ -83,6 +82,18 @@ jobs:
           shoot "$IPHONE" iphone-6.9
           shoot "$IPAD" ipad-13
           for f in screenshots/*/*/*.png; do echo "$f $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/{printf "%s ", $2}')"; done
+
+      - name: Diagnóstico si falla el arranque
+        if: failure()
+        run: |
+          [ -n "${APP:-}" ] || exit 0
+          codesign -dv "$APP" 2>&1 | head -n 4 | while IFS= read -r l; do echo "::warning::codesign: $l"; done
+          CRASH=$(ls -t ~/Library/Logs/DiagnosticReports/*DHabit* 2>/dev/null | head -n 1 || true)
+          if [ -n "$CRASH" ]; then
+            grep -E "exception|Exception|termination|Termination|reason|\"type\"|Terminating" "$CRASH" | head -n 8 | while IFS= read -r l; do echo "::warning::crash: ${l:0:400}"; done
+          else
+            echo "::warning::Sin informe de cierre en DiagnosticReports"
+          fi
 
       - name: Publicar errores como anotaciones
         if: failure()
