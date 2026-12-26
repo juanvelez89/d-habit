@@ -4,8 +4,6 @@ on:
   workflow_dispatch:
   push:
     tags: ['v*']
-    # Temporal, para probar antes del merge. Quitar al fusionar.
-    branches: [ci/ios-testflight]
 
 concurrency:
   group: ios-testflight
@@ -111,7 +109,7 @@ jobs:
           echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8"
           xcrun altool --upload-app --type ios --file "$IPA" \
             --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee upload.log
-          if grep -qiE "error|failed" upload.log; then
+          if ! grep -q "UPLOAD SUCCEEDED" upload.log; then
             grep -iE "error|failed" upload.log | head -n 10 | while IFS= read -r line; do echo "::error::$line"; done
             exit 1
           fi
