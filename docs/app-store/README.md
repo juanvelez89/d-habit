@@ -10,7 +10,7 @@ Generadas con el workflow `.github/workflows/ios-screenshots.yml` (simuladores d
 ## Cómo subirlas
 
 1. App Store Connect → D-Habit → Distribución → versión 1.0 → «Vistas previas de la app y capturas de pantalla».
-2. Con el idioma principal (Español) seleccionado, arrastra las de `iphone-6.9/` al apartado de iPhone 6,9" y las de `ipad-13/` al de iPad 13".
+2. Con el idioma principal (Español) seleccionado, arrastra las de `iphone-6.3/` al apartado �iPhone con Dynamic Island (pantalla mediana)� y las de `ipad-13/` al de iPad 13".
 3. Si añades la localización en inglés y no subes capturas propias, App Store usa las del idioma principal.
 
 ## Encabezado de la p�gina del producto (iOS 27)
