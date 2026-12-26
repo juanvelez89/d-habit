@@ -64,7 +64,7 @@ OTROS DETALLES
 • Define a qué hora termina tu día si te acuestas tarde.
 • Pensada para la accesibilidad: contraste alto y etiquetas para VoiceOver.
 
-D-Habit se paga una sola vez: sin suscripciones ni compras dentro de la app.
+D-Habit es gratuita: sin suscripciones, sin compras dentro de la app y sin anuncios.
 ```
 
 ## English (U.S.)
@@ -128,12 +128,12 @@ OTHER DETAILS
 • Set when your day ends if you go to bed late.
 • Built with accessibility in mind: high contrast and VoiceOver labels.
 
-D-Habit is a one-time purchase: no subscriptions and no in-app purchases.
+D-Habit is free: no subscriptions, no in-app purchases and no ads.
 ```
 
 ## Notas para el envío
 
 - Las palabras clave no repiten palabras del nombre ni del subtítulo: Apple ya las indexa.
-- «Se paga una sola vez» solo es cierto si la app es de pago; si es gratuita, quita esa última línea.
+- Precio: gratuita (Precios y disponibilidad → 0,00 USD).
 - «incluso desde Android» depende de que el backup `.dhabit` sea compatible entre plataformas (lo es: mismo formato en `DHabit.Core`). Pruébalo antes de publicar.
 - «etiquetas para VoiceOver»: verificar en el iPhone con VoiceOver activado; si algo no se lee bien, quita esa línea.
